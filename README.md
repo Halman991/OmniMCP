@@ -6,7 +6,7 @@ A modular AI-controlled computing environment targeting Windows first, with loca
 
 ## Features
 
-- Workspace listing, bounded tree view, text read/write/search, directory creation and confirmed deletion.
+- Workspace listing, bounded tree view, text and binary read/write, search, metadata, copy/move/rename, directory creation, confirmed deletion and ZIP archive creation/extraction.
 - Project inspection and static diagnostics.
 - Git status, diff, log, branch listing, branch creation and explicitly selected-file commits.
 - General CMD and Windows PowerShell command execution with explicit per-run confirmation, plus predefined development command presets. This is not a security sandbox: commands can affect files and resources available to the Windows account.
