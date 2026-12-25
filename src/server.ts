@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { ensureWorkspace } from "./security.js";
 import { registerFileTools } from "./modules/files.js";
+import { registerAdvancedFileTools } from "./modules/files-advanced.js";
 import { registerProjectTools } from "./modules/projects.js";
 import { registerGitTools } from "./modules/git.js";
 import { registerCommandTools } from "./modules/commands.js";
@@ -15,6 +16,7 @@ export async function createOmniServer() {
   });
 
   registerFileTools(server);
+  registerAdvancedFileTools(server);
   registerProjectTools(server);
   registerGitTools(server);
   registerCommandTools(server);
