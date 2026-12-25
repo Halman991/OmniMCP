@@ -2,7 +2,6 @@
 
 A Windows-first MCP toolbox with local stdio and optional remote Streamable HTTP.
 
-> **Release status:** Source release. This project has not been independently security-audited. Review the code and test it in a disposable workspace before using it with important files or exposing it remotely.
 
 ## Features
 
