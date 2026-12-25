@@ -1,0 +1,9 @@
+{
+  "auth": {
+    "mode": "oauth",
+    "issuer": "https://YOUR-AUTH-PROVIDER.example/",
+    "jwksUrl": "https://YOUR-AUTH-PROVIDER.example/.well-known/jwks.json",
+    "audience": "YOUR_API_AUDIENCE",
+    "requiredScopes": []
+  }
+}
