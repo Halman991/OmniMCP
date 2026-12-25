@@ -65,7 +65,7 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | FILE-09 | File and folder renaming | Unconfirmed |
 | FILE-10 | File metadata and timestamps | Unconfirmed |
 | FILE-11 | Binary file handling | Unconfirmed |
-| FILE-12 | ZIP creation and extraction | Planned |
+| FILE-12 | ZIP creation and extraction | Unconfirmed |
 
 ## 04 · Command and language execution
 
