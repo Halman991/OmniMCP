@@ -173,13 +173,15 @@ export async function runShellCommand(
 
     child.stdout.on("data", (chunk: Buffer) => { stdout = append(stdout, chunk); });
     child.stderr.on("data", (chunk: Buffer) => { stderr = append(stderr, chunk); });
+    let timer: ReturnType<typeof setTimeout>;
     child.on("error", (error) => {
       if (settled) return;
       settled = true;
+      clearTimeout(timer);
       reject(error);
     });
 
-    const timer = setTimeout(() => {
+    timer = setTimeout(() => {
       timedOut = true;
       child.kill();
     }, timeout);
