@@ -60,11 +60,11 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | FILE-04 | UTF-8 text file creation and writing | Unconfirmed |
 | FILE-05 | Directory creation | Unconfirmed |
 | FILE-06 | Confirmed file and directory deletion | Unconfirmed |
-| FILE-07 | File and folder copying | Planned |
-| FILE-08 | File and folder moving | Planned |
-| FILE-09 | File and folder renaming | Planned |
-| FILE-10 | File metadata and timestamps | Planned |
-| FILE-11 | Binary file handling | Planned |
+| FILE-07 | File and folder copying | Unconfirmed |
+| FILE-08 | File and folder moving | Unconfirmed |
+| FILE-09 | File and folder renaming | Unconfirmed |
+| FILE-10 | File metadata and timestamps | Unconfirmed |
+| FILE-11 | Binary file handling | Unconfirmed |
 | FILE-12 | ZIP creation and extraction | Planned |
 
 ## 04 · Command and language execution
