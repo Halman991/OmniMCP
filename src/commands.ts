@@ -145,7 +145,7 @@ export async function runShellCommand(
   if (command.length > MAX_COMMAND_CHARS) {
     throw new Error(`Command exceeds the ${MAX_COMMAND_CHARS}-character limit.`);
   }
-  if (command.includes("\\0")) throw new Error("Command contains a null character.");
+  if (command.includes("\0")) throw new Error("Command contains a null character.");
 
   const cwd = await resolveWorkspacePath(cwdInput);
   const timeout = commandTimeout(requestedTimeout);
