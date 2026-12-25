@@ -1,17 +1,21 @@
 # OmniMCP 1.0.0
 
-A Windows-first MCP toolbox with local stdio and optional remote Streamable HTTP.
+A modular AI-controlled computing environment targeting Windows first, with local stdio and optional remote Streamable HTTP.
 
-> **Release status:** Source release. This project has not been independently security-audited. Review the code and test it in a disposable workspace before using it with important files or exposing it remotely.
+> **Development status:** The repository is being brought back in line with the full OmniMCP 1.0.0 specification. It is not feature-complete yet. See [FEATURES.md](FEATURES.md) for the 168-item master tracker and current verification statuses. Existing code has not been runtime-tested during this GitHub-only update.
 
 ## Features
 
 - Workspace listing, bounded tree view, text read/write/search, directory creation and confirmed deletion.
 - Project inspection and static diagnostics.
 - Git status, diff, log, branch listing, branch creation and explicitly selected-file commits.
-- Fixed allowlisted development commands. There is no arbitrary shell tool.
+- General CMD and Windows PowerShell command execution with explicit per-run confirmation, plus predefined development command presets. This is not a security sandbox: commands can affect files and resources available to the Windows account.
 - Controlled Playwright browser tools for HTTP/HTTPS pages.
 - Read-only Windows system/process/window inspection, screenshot on request, and launching Notepad, Calculator or workspace-limited Explorer.
+
+## Full 1.0.0 scope
+
+OmniMCP 1.0.0 is intended to include desktop interaction, universal file management, command and language execution, execution sandboxes, multi-PC networking, automation, plugins, developer tools, system management, security, MCP integration and a user interface. The full scope is tracked in [FEATURES.md](FEATURES.md). All listed features belong to 1.0.0; they are not being deferred to later feature releases.
 
 ## Requirements
 
@@ -163,7 +167,7 @@ Some clients use a different configuration format or do not support `cwd`; consu
 - Never commit `.env`, tokens, OAuth client secrets, private certificates or personal configuration.
 - Keep personal projects and files inside your local `workspace/` folder. Git ignores its contents except this README, so they are not published by default.
 - Use a dedicated `WORKSPACE_ROOT` containing only projects you intend OmniMCP to access.
-- Workspace tools can read, write and delete files. Git commits and approved build/test commands can change project data. Keep backups.
+- Workspace tools can read, write and delete files. CMD and PowerShell commands can run programs and modify anything accessible to the current Windows account. Only run commands you understand, review the command before confirming it, and keep backups.
 - Browser tools can interact with public pages. Do not enter passwords, payment information or other secrets.
 - Keep HTTP mode on localhost unless you have correctly configured OAuth and understand the risks of remote access.
 - This is source code, not a certified or security-audited product.
@@ -175,6 +179,7 @@ Some clients use a different configuration format or do not support `cwd`; consu
 - `src/stdio.ts`: local stdio transport
 - `src/security.ts`: workspace path restrictions
 - `src/modules/`: workspace, Git, project, command, browser and Windows tools
+- `FEATURES.md`: full OmniMCP 1.0.0 feature tracker
 - `workspace/`: your local projects and files for OmniMCP to access
 
 ## License
