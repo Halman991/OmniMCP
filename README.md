@@ -2,6 +2,7 @@
 
 A Windows-first MCP toolbox with local stdio and optional remote Streamable HTTP.
 
+> **Release status:** Source release. This project has not been independently security-audited. Review the code and test it in a disposable workspace before using it with important files or exposing it remotely.
 
 ## Features
 
@@ -26,17 +27,33 @@ A Windows-first MCP toolbox with local stdio and optional remote Streamable HTTP
 
 Download the repository using **Code → Download ZIP**, extract it, and open the extracted `OmniMCP` folder in File Explorer.
 
-### 2. Create a dedicated workspace
+### 2. Put your projects in the workspace folder
 
-Create a separate folder for the projects OmniMCP should be allowed to access. For example:
+The repository includes a `workspace/` folder. Put the folders for projects you want OmniMCP to work with inside it.
 
-```cmd
-mkdir "%USERPROFILE%\\OmniMCP-Workspace"
+For example:
+
+```text
+OmniMCP/
+├── src/
+├── workspace/
+│   ├── MyPythonProject/
+│   ├── MyWebsite/
+│   └── MyGame/
+├── .env
+└── package.json
 ```
 
-Do not point OmniMCP at your whole user profile, Desktop, OneDrive root, or another folder containing private files.
+Each project should have its own subfolder. You can create folders using File Explorer, or from CMD in the OmniMCP project directory:
 
-### 3. Configure the environment
+```cmd
+mkdir workspace\MyPythonProject
+mkdir workspace\MyWebsite
+```
+
+Then put each project's files inside its matching folder. The `workspace/README.md` file is only a guide. Project files you create in `workspace/` stay on your computer and are ignored by Git, so they will not be added to public commits by accident.
+
+### 3. Configure the workspace path
 
 In the OmniMCP project folder, open CMD and run:
 
@@ -45,17 +62,19 @@ copy .env.example .env
 notepad .env
 ```
 
-Set `WORKSPACE_ROOT` to the dedicated folder you created. For example:
+Set `WORKSPACE_ROOT` to the full path of the repository's `workspace` folder. For example:
 
 ```dotenv
-WORKSPACE_ROOT=C:\\Users\\YOUR-WINDOWS-USERNAME\\OmniMCP-Workspace
+WORKSPACE_ROOT=C:\Users\YOUR-WINDOWS-USERNAME\OmniMCP\workspace
 HOST=127.0.0.1
 PORT=3000
 BROWSER_HEADLESS=true
 COMMAND_TIMEOUT_MS=120000
 ```
 
-Replace the example Windows username with your own. Keep `HOST=127.0.0.1` unless you understand the network exposure implications.
+Replace the example Windows username and folder path with the actual location where you extracted OmniMCP. Keep `HOST=127.0.0.1` unless you understand the network exposure implications.
+
+Do not point OmniMCP at your whole user profile, Desktop, OneDrive root, or another folder containing private files.
 
 The default `Omni.MCPsettings` file enables OAuth for HTTP mode. The placeholder issuer and audience values must be replaced with real values from your OAuth provider before HTTP mode can start successfully.
 
@@ -142,6 +161,7 @@ Some clients use a different configuration format or do not support `cwd`; consu
 ## Security notes
 
 - Never commit `.env`, tokens, OAuth client secrets, private certificates or personal configuration.
+- Keep personal projects and files inside your local `workspace/` folder. Git ignores its contents except this README, so they are not published by default.
 - Use a dedicated `WORKSPACE_ROOT` containing only projects you intend OmniMCP to access.
 - Workspace tools can read, write and delete files. Git commits and approved build/test commands can change project data. Keep backups.
 - Browser tools can interact with public pages. Do not enter passwords, payment information or other secrets.
@@ -155,6 +175,7 @@ Some clients use a different configuration format or do not support `cwd`; consu
 - `src/stdio.ts`: local stdio transport
 - `src/security.ts`: workspace path restrictions
 - `src/modules/`: workspace, Git, project, command, browser and Windows tools
+- `workspace/`: your local projects and files for OmniMCP to access
 
 ## License
 
