@@ -17,6 +17,11 @@ async function assertParentInsideWorkspace(target: string): Promise<void> {
   }
 }
 
+function isSameOrChild(parent: string, candidate: string): boolean {
+  const relative = path.relative(parent, candidate);
+  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
+}
+
 async function destinationExists(target: string): Promise<boolean> {
   try {
     await fs.lstat(target);
@@ -74,6 +79,9 @@ export function registerAdvancedFileTools(server: any) {
       if (from === to) throw new Error("Source and destination are the same path.");
       const stat = await fs.lstat(from);
       if (stat.isSymbolicLink()) throw new Error("Copying symbolic links is not supported.");
+      if (stat.isDirectory() && isSameOrChild(from, to)) {
+        throw new Error("A directory cannot be copied into itself or one of its descendants.");
+      }
       await prepareDestination(to, overwrite);
       await fs.cp(from, to, { recursive: true, force: false, errorOnExist: true, dereference: false, preserveTimestamps: true });
       return ok({ copied: relativeWorkspacePath(from), destination: relativeWorkspacePath(to) });
@@ -95,7 +103,7 @@ export function registerAdvancedFileTools(server: any) {
       if (from === path.resolve(WORKSPACE_ROOT)) throw new Error("Moving the workspace root is forbidden.");
       const stat = await fs.lstat(from);
       if (stat.isSymbolicLink()) throw new Error("Moving symbolic links is not supported.");
-      if (stat.isDirectory() && isInsideRoot(from, to)) {
+      if (stat.isDirectory() && isSameOrChild(from, to)) {
         throw new Error("A directory cannot be moved into itself or one of its descendants.");
       }
       await prepareDestination(to, overwrite);
@@ -113,7 +121,8 @@ export function registerAdvancedFileTools(server: any) {
     }
   }, async ({ path: input, newName, overwrite }: any) => {
     try {
-      if (newName === "." || newName === ".." || /[\\/<>:"|?*\\0]/.test(newName)) {
+      if (newName === "." || newName === ".." || /[<>:"|?*]/.test(newName) ||
+          newName.includes("/") || newName.includes("\\\\") || newName.includes("\\0")) {
         throw new Error("newName must be a single valid folder or file name.");
       }
       const from = await resolveWorkspacePath(input);
