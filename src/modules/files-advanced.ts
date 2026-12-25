@@ -122,7 +122,7 @@ export function registerAdvancedFileTools(server: any) {
   }, async ({ path: input, newName, overwrite }: any) => {
     try {
       if (newName === "." || newName === ".." || /[<>:"|?*]/.test(newName) ||
-          newName.includes("/") || newName.includes("\\\\") || newName.includes("\\0")) {
+          newName.includes("/") || newName.includes("\\") || newName.includes("\0")) {
         throw new Error("newName must be a single valid folder or file name.");
       }
       const from = await resolveWorkspacePath(input);
