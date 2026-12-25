@@ -4,3 +4,7 @@ dist/
 *.log
 playwright-report/
 test-results/
+
+# Keep the workspace folder in Git, but ignore local user projects and files.
+workspace/*
+!workspace/README.md
