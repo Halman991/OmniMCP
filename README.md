@@ -90,9 +90,16 @@ Open CMD in the OmniMCP project folder and run:
 npm ci
 npm run install-browser
 npm run typecheck
+npm run build
 ```
 
 Wait for each command to finish. If the type check reports errors, resolve those before connecting the server.
+
+## Command execution
+
+The `command_run` MCP tool supports both `cmd` and `powershell`. It accepts a command, a workspace-relative working directory, an optional timeout, and requires `confirmation: true` for every run. The working directory must remain inside `WORKSPACE_ROOT`.
+
+This command runner is **not a sandbox**. Workspace path validation controls the starting directory, but a shell command can still access other files and system resources available to the Windows account. Review each command before confirming it. The predefined `command_run_approved` tool remains available for the fixed development-command list.
 
 ## Start OmniMCP
 
