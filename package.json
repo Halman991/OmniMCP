@@ -10,7 +10,8 @@
     "stdio": "tsx src/stdio.ts",
     "http": "tsx src/http.ts",
     "typecheck": "tsc --noEmit",
-    "install-browser": "playwright install chromium"
+    "install-browser": "playwright install chromium",
+    "build": "tsc"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
