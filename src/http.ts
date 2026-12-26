@@ -1,4 +1,3 @@
-import "dotenv/config";
 import fs from "node:fs/promises";
 import path from "node:path";
 import express, { type Request, type Response, type NextFunction } from "express";
