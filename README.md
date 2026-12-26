@@ -115,26 +115,19 @@ Or double-click `launch.bat`.
 
 For an MCP client that supports a local stdio server, configure it to launch Node/npm with the OmniMCP project folder as its working directory and run `npm run stdio`. The exact configuration format depends on the client.
 
-### Remote HTTP mode
+### Connect ChatGPT through your OpenAI tunnel
 
-Remote mode verifies OAuth bearer tokens. Configure the `auth` object in `Omni.MCPsettings` or the matching `OAUTH_*` environment variables with values from your OAuth provider:
+The included `launch.bat` starts the local HTTP MCP server and then starts your existing OpenAI tunnel profile named `OmniMCP`.
 
-- `issuer`: the exact token issuer URL.
-- `jwksUrl`: the provider's JSON Web Key Set endpoint.
-- `audience`: the API audience expected in the access token.
-- `requiredScopes`: optional scopes that must be present in the token.
+1. Put your tunnel client folder beside `launch.bat`, so the executable is at `OpenAI tunnel\\tunnel-client.exe`.
+2. Copy `.env.example` to `.env`.
+3. Open `.env` and replace `PASTE_YOUR_TUNNEL_API_KEY_HERE` with your own tunnel API key on the `CONTROL_PLANE_API_KEY=` line.
+4. Make sure your tunnel client profile `OmniMCP` exists in `%APPDATA%\\tunnel-client\\OmniMCP.yaml` and points to the local MCP endpoint `http://127.0.0.1:3000/mcp`.
+5. Double-click `launch.bat`. Keep both console windows open while using ChatGPT.
 
-Keep the server bound to `127.0.0.1`. Start it from CMD in the project folder:
+The local server uses `AUTH_MODE=none` because the OpenAI tunnel client handles the remote tunnel connection. The server stays bound to `127.0.0.1`; do not expose port 3000 directly to your network or the internet. The tunnel API key stays in your local `.env` file, which is ignored by Git. Never commit or share that file.
 
-```cmd
-npm run http
-```
-
-The MCP endpoint is `http://127.0.0.1:3000/mcp` by default, and the health endpoint is `http://127.0.0.1:3000/health`.
-
-**Do not expose HTTP mode through a tunnel until OAuth is configured and tested.** Do not set `AUTH_MODE=none` on a remotely reachable server. Anyone who can reach an unauthenticated endpoint may be able to invoke its tools.
-
-An optional LocalTunnel helper is included in `Start-OmniMCP-Public.ps1`. It uses `npx` to obtain LocalTunnel when needed. The generated tunnel URL should be treated as public. A tunnel does not replace authentication.
+The local MCP endpoint is `http://127.0.0.1:3000/mcp`; the health endpoint is `http://127.0.0.1:3000/health`. The tunnel client profile and executable are not bundled in the public repository, so bring your own existing tunnel client folder and profile.
 
 ## Connecting an MCP client
 
