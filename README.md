@@ -117,15 +117,24 @@ For an MCP client that supports a local stdio server, configure it to launch Nod
 
 ### Connect ChatGPT through your OpenAI tunnel
 
-The included `launch.bat` starts the local HTTP MCP server and then starts your existing OpenAI tunnel profile named `OmniMCP`.
+The `launch.bat` starts the local server and runs your existing OpenAI tunnel profile named `OmniMCP`. It uses the original launcher workflow:
 
-1. Put your tunnel client folder beside `launch.bat`, so the executable is at `OpenAI tunnel\\tunnel-client.exe`.
-2. Copy `.env.example` to `.env`.
-3. Open `.env` and replace `PASTE_YOUR_TUNNEL_API_KEY_HERE` with your own tunnel API key on the `CONTROL_PLANE_API_KEY=` line.
-4. Make sure your tunnel client profile `OmniMCP` exists in `%APPDATA%\\tunnel-client\\OmniMCP.yaml` and points to the local MCP endpoint `http://127.0.0.1:3000/mcp`.
-5. Double-click `launch.bat`. Keep both console windows open while using ChatGPT.
+```bat
+@echo off
+cd /d "%~dp0"
 
-The local server uses `AUTH_MODE=none` because the OpenAI tunnel client handles the remote tunnel connection. The server stays bound to `127.0.0.1`; do not expose port 3000 directly to your network or the internet. The tunnel API key stays in your local `.env` file, which is ignored by Git. Never commit or share that file.
+start "OmniMCP Server" StartServer.bat
+
+set CONTROL_PLANE_API_KEY=YOUR_RUNTIME_API_KEY
+
+"OpenAI tunnel\tunnel-client.exe" run --profile OmniMCP
+
+pause
+```
+
+Replace `YOUR_RUNTIME_API_KEY` in `launch.bat` with your own tunnel API key. Keep that key private and do not commit a real key to GitHub. Put your existing tunnel client at `OpenAI tunnel\tunnel-client.exe` and keep your existing `OmniMCP` tunnel profile. No extra tunnel `.env` setup is required.
+
+The local server uses `AUTH_MODE=none` because the OpenAI tunnel client handles the remote tunnel connection. The server stays bound to `127.0.0.1`; do not expose port 3000 directly to your network or the internet.
 
 The local MCP endpoint is `http://127.0.0.1:3000/mcp`; the health endpoint is `http://127.0.0.1:3000/health`. The tunnel client profile and executable are not bundled in the public repository, so bring your own existing tunnel client folder and profile.
 
@@ -180,7 +189,7 @@ Some clients use a different configuration format or do not support `cwd`; consu
 - `src/security.ts`: workspace path restrictions
 - `src/modules/`: workspace, Git, project, command, browser and Windows tools
 - `FEATURES.md`: full OmniMCP 1.0.0 feature tracker
-- `workspace/`: your local projects and files for OmniMCP to access
+- `workspace/`: your local projects for OmniMCP to access
 
 ## License
 
