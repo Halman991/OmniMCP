@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export const WORKSPACE_ROOT = path.resolve(
-  process.env.WORKSPACE_ROOT || path.join(process.cwd(), "workspace")
+  path.join(process.cwd(), "workspace")
 );
 
 export function isInsideRoot(candidate: string): boolean {
