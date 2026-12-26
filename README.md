@@ -44,7 +44,6 @@ OmniMCP/
 │   ├── MyPythonProject/
 │   ├── MyWebsite/
 │   └── MyGame/
-├── .env
 └── package.json
 ```
 
@@ -57,30 +56,11 @@ mkdir workspace\MyWebsite
 
 Then put each project's files inside its matching folder. The `workspace/README.md` file is only a guide. Project files you create in `workspace/` stay on your computer and are ignored by Git, so they will not be added to public commits by accident.
 
-### 3. Configure the workspace path
+### 3. Workspace location
 
-In the OmniMCP project folder, open CMD and run:
+No environment file or workspace-path configuration is needed. OmniMCP always uses the `workspace/` folder inside the OmniMCP project directory as its file-access boundary. Put only projects you want OmniMCP to access inside that folder.
 
-```cmd
-copy .env.example .env
-notepad .env
-```
-
-Set `WORKSPACE_ROOT` to the full path of the repository's `workspace` folder. For example:
-
-```dotenv
-WORKSPACE_ROOT=C:\Users\YOUR-WINDOWS-USERNAME\OmniMCP\workspace
-HOST=127.0.0.1
-PORT=3000
-BROWSER_HEADLESS=true
-COMMAND_TIMEOUT_MS=120000
-```
-
-Replace the example Windows username and folder path with the actual location where you extracted OmniMCP. Keep `HOST=127.0.0.1` unless you understand the network exposure implications.
-
-Do not point OmniMCP at your whole user profile, Desktop, OneDrive root, or another folder containing private files.
-
-The default `Omni.MCPsettings` file enables OAuth for HTTP mode. The placeholder issuer and audience values must be replaced with real values from your OAuth provider before HTTP mode can start successfully.
+The `Omni.MCPsettings` file controls HTTP authentication. Set `auth.mode` to `none` when using your local OpenAI tunnel profile, or configure OAuth values there when using a separately authenticated HTTP connection.
 
 ### 4. Install dependencies
 
@@ -97,7 +77,7 @@ Wait for each command to finish. If the type check reports errors, resolve those
 
 ## Command execution
 
-The `command_run` MCP tool supports both `cmd` and `powershell`. It accepts a command, a workspace-relative working directory, an optional timeout, and requires `confirmation: true` for every run. The working directory must remain inside `WORKSPACE_ROOT`.
+The `command_run` MCP tool supports both `cmd` and `powershell`. It accepts a command, a workspace-relative working directory, an optional timeout, and requires `confirmation: true` for every run. The working directory must remain inside OmniMCP's fixed `workspace/` folder.
 
 This command runner is **not a sandbox**. Workspace path validation controls the starting directory, but a shell command can still access other files and system resources available to the Windows account. Review each command before confirming it. The predefined `command_run_approved` tool remains available for the fixed development-command list.
 
@@ -173,9 +153,9 @@ Some clients use a different configuration format or do not support `cwd`; consu
 
 ## Security notes
 
-- Never commit `.env`, tokens, OAuth client secrets, private certificates or personal configuration.
+- Never commit tokens, OAuth client secrets, private certificates or personal configuration.
 - Keep personal projects and files inside your local `workspace/` folder. Git ignores its contents except this README, so they are not published by default.
-- Use a dedicated `WORKSPACE_ROOT` containing only projects you intend OmniMCP to access.
+- Keep only projects you intend OmniMCP to access inside the fixed `workspace/` folder.
 - Workspace tools can read, write and delete files. CMD and PowerShell commands can run programs and modify anything accessible to the current Windows account. Only run commands you understand, review the command before confirming it, and keep backups.
 - Browser tools can interact with public pages. Do not enter passwords, payment information or other secrets.
 - Keep HTTP mode on localhost unless you have correctly configured OAuth and understand the risks of remote access.
