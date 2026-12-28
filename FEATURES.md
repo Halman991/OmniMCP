@@ -264,7 +264,7 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| BROW-01 | Launch a controlled Chromium browser and navigate to HTTP/HTTPS pages | Not implemented |
+| BROW-01 | Launch a controlled Chromium browser and navigate to HTTP/HTTPS pages | Working |
 | BROW-02 | Extract readable page text | Test failed |
 | BROW-03 | Capture browser viewport screenshots | Test failed |
 | BROW-04 | Click page elements by CSS selector | Not implemented |
