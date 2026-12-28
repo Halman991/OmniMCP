@@ -76,8 +76,8 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| EXEC-01 | General Windows CMD execution | Present |
-| EXEC-02 | General Windows PowerShell execution | Present |
+| EXEC-01 | General Windows CMD execution | Test failed |
+| EXEC-02 | General Windows PowerShell execution | Test failed |
 | EXEC-03 | Predefined development command presets | Working |
 | EXEC-04 | Python execution and test workflows | Partial |
 | EXEC-05 | Java execution and build workflows | Not implemented |
@@ -295,6 +295,7 @@ Recovered from the original planning notes and expanded into a trackable checkli
 - Browser page-text extraction and screenshot calls timed out; browser close also timed out. Browser navigation itself did work.
 - Git status returned `spawn git ENOENT`: Git was unavailable on the runtime PATH. Git features are marked Blocked, not absent.
 - Windows process and visible-window inventory commands failed because the PowerShell process invocation failed in the runtime environment. These are marked Test failed, not Not implemented.
+- A harmless CMD `echo` through the general command runner timed out (exit code 124). General CMD/PowerShell execution is therefore marked Test failed; the predefined command runner is a separate feature and did work for typecheck/build.
 - Windows system inspection and a general command-runner request timed out at the connector layer; these are not counted as successful tests.
 - The local 0.2.0 folder has no npm `test` or `lint` scripts. The GitHub 1.0.0 package also defines no dedicated test or lint scripts, so there is no project test suite/lint run to report.
 
