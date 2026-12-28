@@ -4,24 +4,23 @@
 
 ## Status meanings
 
-- **Released**: implemented and successfully tested.
-- **Unconfirmed**: code for the feature exists in the repository, but it has not yet been verified by a runtime test.
+- **Present**: implementation exists in the repository. This does not claim that runtime testing has passed.
 - **Planned**: not implemented in the current repository snapshot.
 
-An item must not be marked Released merely because code exists or TypeScript compiles. Every feature remains assigned to **OmniMCP 1.0.0**.
+A feature can be marked Present even when it has not yet been runtime-tested. Every feature remains assigned to **OmniMCP 1.0.0**.
 
 ## Scope
 
 Recovered from the original planning notes and expanded into a trackable checklist. The 14 categories below preserve the original product direction: a complete modular AI-controlled computing environment, not merely a small MCP toolbox.
 
-**Current verification note:** the repository has not been run or tested during this GitHub-only pass. Existing code-backed items are therefore marked Unconfirmed, not Released.
+**Feature-list note:** code-backed features are marked Present even when runtime testing has not yet been completed. Planned means the implementation is not present in the current repository snapshot.
 
 ## 01 · Core architecture
 
 | ID | Feature | Status |
 |---|---|---|
-| CORE-01 | Modular server architecture | Unconfirmed |
-| CORE-02 | Persistent configuration loading | Unconfirmed |
+| CORE-01 | Modular server architecture | Present |
+| CORE-02 | Persistent configuration loading | Present |
 | CORE-03 | Startup configuration validation | Planned |
 | CORE-04 | Dynamic tool registration | Planned |
 | CORE-05 | Tool discovery and capability listing | Planned |
@@ -38,15 +37,15 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | ID | Feature | Status |
 |---|---|---|
 | DESK-01 | Headed and headless operating modes | Planned |
-| DESK-02 | On-demand desktop screenshots | Unconfirmed |
+| DESK-02 | On-demand desktop screenshots | Present |
 | DESK-03 | Live screen viewing or streaming | Planned |
 | DESK-04 | Mouse movement and positioning | Planned |
 | DESK-05 | Mouse clicks and button actions | Planned |
 | DESK-06 | Keyboard input and shortcuts | Planned |
 | DESK-07 | Clipboard read and write | Planned |
-| DESK-08 | Visible window listing | Unconfirmed |
+| DESK-08 | Visible window listing | Present |
 | DESK-09 | Window focus, resize and management | Planned |
-| DESK-10 | Approved application launching | Unconfirmed |
+| DESK-10 | Approved application launching | Present |
 | DESK-11 | Application closing and lifecycle control | Planned |
 | DESK-12 | Multi-monitor selection and capture | Planned |
 
@@ -54,29 +53,29 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| FILE-01 | Workspace file and folder listing | Unconfirmed |
-| FILE-02 | Bounded directory tree | Unconfirmed |
-| FILE-03 | UTF-8 text file reading | Unconfirmed |
-| FILE-04 | UTF-8 text file creation and writing | Unconfirmed |
-| FILE-05 | Directory creation | Unconfirmed |
-| FILE-06 | Confirmed file and directory deletion | Unconfirmed |
-| FILE-07 | File and folder copying | Unconfirmed |
-| FILE-08 | File and folder moving | Unconfirmed |
-| FILE-09 | File and folder renaming | Unconfirmed |
-| FILE-10 | File metadata and timestamps | Unconfirmed |
-| FILE-11 | Binary file handling | Unconfirmed |
-| FILE-12 | ZIP creation and extraction | Unconfirmed |
+| FILE-01 | Workspace file and folder listing | Present |
+| FILE-02 | Bounded directory tree | Present |
+| FILE-03 | UTF-8 text file reading | Present |
+| FILE-04 | UTF-8 text file creation and writing | Present |
+| FILE-05 | Directory creation | Present |
+| FILE-06 | Confirmed file and directory deletion | Present |
+| FILE-07 | File and folder copying | Present |
+| FILE-08 | File and folder moving | Present |
+| FILE-09 | File and folder renaming | Present |
+| FILE-10 | File metadata and timestamps | Present |
+| FILE-11 | Binary file handling | Present |
+| FILE-12 | ZIP creation and extraction | Present |
 
 ## 04 · Command and language execution
 
 | ID | Feature | Status |
 |---|---|---|
-| EXEC-01 | General Windows CMD execution | Unconfirmed |
-| EXEC-02 | General Windows PowerShell execution | Unconfirmed |
-| EXEC-03 | Predefined development command presets | Unconfirmed |
-| EXEC-04 | Python execution and test workflows | Unconfirmed |
+| EXEC-01 | General Windows CMD execution | Present |
+| EXEC-02 | General Windows PowerShell execution | Present |
+| EXEC-03 | Predefined development command presets | Present |
+| EXEC-04 | Python execution and test workflows | Present |
 | EXEC-05 | Java execution and build workflows | Planned |
-| EXEC-06 | JavaScript execution and package scripts | Unconfirmed |
+| EXEC-06 | JavaScript execution and package scripts | Present |
 | EXEC-07 | TypeScript execution and build workflows | Planned |
 | EXEC-08 | Rust execution and Cargo workflows | Planned |
 | EXEC-09 | C and C++ build workflows | Planned |
@@ -156,12 +155,12 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| NET-01 | Local stdio transport | Unconfirmed |
-| NET-02 | Streamable HTTP transport | Unconfirmed |
-| NET-03 | OAuth bearer-token validation | Unconfirmed |
-| NET-04 | OAuth issuer, audience and scope checks | Unconfirmed |
-| NET-05 | Health endpoint | Unconfirmed |
-| NET-06 | Tunnel helper integration | Unconfirmed |
+| NET-01 | Local stdio transport | Present |
+| NET-02 | Streamable HTTP transport | Present |
+| NET-03 | OAuth bearer-token validation | Present |
+| NET-04 | OAuth issuer, audience and scope checks | Present |
+| NET-05 | Health endpoint | Present |
+| NET-06 | Tunnel helper integration | Present |
 | NET-07 | Connection profiles | Planned |
 | NET-08 | Remote endpoint discovery | Planned |
 | NET-09 | Connection monitoring | Planned |
@@ -173,29 +172,29 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| DEV-01 | Project language and build-system inspection | Unconfirmed |
-| DEV-02 | Static project diagnostics | Unconfirmed |
-| DEV-03 | Git status | Unconfirmed |
-| DEV-04 | Git diff | Unconfirmed |
-| DEV-05 | Git history and branch listing | Unconfirmed |
-| DEV-06 | Git branch creation | Unconfirmed |
-| DEV-07 | Explicit-file Git commits | Unconfirmed |
+| DEV-01 | Project language and build-system inspection | Present |
+| DEV-02 | Static project diagnostics | Present |
+| DEV-03 | Git status | Present |
+| DEV-04 | Git diff | Present |
+| DEV-05 | Git history and branch listing | Present |
+| DEV-06 | Git branch creation | Present |
+| DEV-07 | Explicit-file Git commits | Present |
 | DEV-08 | Project templates and scaffolding | Planned |
 | DEV-09 | Integrated code editor | Planned |
 | DEV-10 | Debugging workflows | Planned |
-| DEV-11 | Build and test orchestration | Unconfirmed |
+| DEV-11 | Build and test orchestration | Present |
 | DEV-12 | Live build and test logs | Planned |
 
 ## 11 · System management and monitoring
 
 | ID | Feature | Status |
 |---|---|---|
-| SYS-01 | Operating-system and runtime information | Unconfirmed |
-| SYS-02 | Running-process inventory | Unconfirmed |
-| SYS-03 | Visible application-window inventory | Unconfirmed |
-| SYS-04 | On-demand desktop capture | Unconfirmed |
+| SYS-01 | Operating-system and runtime information | Present |
+| SYS-02 | Running-process inventory | Present |
+| SYS-03 | Visible application-window inventory | Present |
+| SYS-04 | On-demand desktop capture | Present |
 | SYS-05 | CPU usage monitoring | Planned |
-| SYS-06 | Memory usage monitoring | Unconfirmed |
+| SYS-06 | Memory usage monitoring | Present |
 | SYS-07 | Disk and storage monitoring | Planned |
 | SYS-08 | Temperature and sensor monitoring | Planned |
 | SYS-09 | Network interface and traffic monitoring | Planned |
@@ -207,15 +206,15 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| SEC-01 | Dedicated workspace root | Unconfirmed |
-| SEC-02 | Workspace path traversal protection | Unconfirmed |
-| SEC-03 | Symbolic-link escape checks | Unconfirmed |
-| SEC-04 | File-size and output limits | Unconfirmed |
-| SEC-05 | Explicit destructive-action confirmation | Unconfirmed |
-| SEC-06 | OAuth authentication for HTTP mode | Unconfirmed |
-| SEC-07 | Scope-based authorization | Unconfirmed |
+| SEC-01 | Dedicated workspace root | Present |
+| SEC-02 | Workspace path traversal protection | Present |
+| SEC-03 | Symbolic-link escape checks | Present |
+| SEC-04 | File-size and output limits | Present |
+| SEC-05 | Explicit destructive-action confirmation | Present |
+| SEC-06 | OAuth authentication for HTTP mode | Present |
+| SEC-07 | Scope-based authorization | Present |
 | SEC-08 | Role and permission profiles | Planned |
-| SEC-09 | Secret filtering for child processes | Unconfirmed |
+| SEC-09 | Secret filtering for child processes | Present |
 | SEC-10 | Audit log for tool actions | Planned |
 | SEC-11 | Emergency remote-access disconnect | Planned |
 | SEC-12 | Plugin trust and signature checks | Planned |
@@ -224,18 +223,18 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| MCP-01 | MCP tool registration | Unconfirmed |
-| MCP-02 | Local stdio MCP transport | Unconfirmed |
-| MCP-03 | Stateless Streamable HTTP transport | Unconfirmed |
+| MCP-01 | MCP tool registration | Present |
+| MCP-02 | Local stdio MCP transport | Present |
+| MCP-03 | Stateless Streamable HTTP transport | Present |
 | MCP-04 | MCP resources | Planned |
 | MCP-05 | MCP prompts | Planned |
 | MCP-06 | Dynamic capability discovery | Planned |
 | MCP-07 | Tool progress notifications | Planned |
-| MCP-08 | Structured tool error responses | Unconfirmed |
+| MCP-08 | Structured tool error responses | Present |
 | MCP-09 | Session-aware transport support | Planned |
 | MCP-10 | Client compatibility tests | Planned |
 | MCP-11 | Tool annotations and safety hints | Planned |
-| MCP-12 | Server capability and version reporting | Unconfirmed |
+| MCP-12 | Server capability and version reporting | Present |
 
 ## 14 · User interface
 
@@ -263,4 +262,6 @@ Recovered from the original planning notes and expanded into a trackable checkli
 - **Result: Blocked before execution.** The connected OmniMCP service returned HTTP 429 during its MCP SSE availability probe.
 - The workspace tree and approved-command-list requests both failed at the connection layer. No feature tool reached its implementation, so this is not evidence that those tools themselves are broken.
 - No runtime feature tests completed in this session. No feature status was changed based on this failed connection.
-- **Next verification step:** restore connector availability, then exercise every exposed tool against disposable test data. Test destructive operations only in a dedicated temporary test directory and use harmless commands for command-runner checks.
+- **Startup-order update:** the latest launch sequence had the OmniMCP server start before the tunnel client. This addresses the suspected startup race where the tunnel client probed `127.0.0.1:3000` before the server was listening.
+- **Verification status:** the corrected startup order is in place, but a successful MCP probe or completed tool call has not yet been confirmed from the available log. The tunnel client reporting that it started is not, by itself, proof that the MCP connection succeeded.
+- **Next verification step:** check the tunnel log for a successful MCP initialize/probe after startup, then exercise exposed tools against disposable test data. Test destructive operations only in a dedicated temporary test directory and use harmless commands for command-runner checks.
