@@ -2,7 +2,7 @@
 
 A modular AI-controlled computing environment targeting Windows first, with local stdio and optional remote Streamable HTTP.
 
-> **Development status:** The repository is being brought back in line with the full OmniMCP 1.0.0 specification. It is not feature-complete yet. See [FEATURES.md](FEATURES.md) for the 168-item master tracker and current verification statuses. Existing code has not been runtime-tested during this GitHub-only update.
+> **Development status:** The repository is being brought back in line with the full OmniMCP 1.0.0 specification. It is not feature-complete yet. See [FEATURES.md](FEATURES.md) for the 174-item master tracker and current verification statuses. Existing code has not been runtime-tested during this GitHub-only update.
 
 ## Features
 
