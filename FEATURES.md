@@ -255,3 +255,12 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | UI-12 | Connection and security status panel | Planned |
 
 **Total tracked features: 168.** All 168 items are part of OmniMCP 1.0.0.
+
+## Runtime test log
+
+### 2026-12-28 · ChatGPT OmniMCP connector attempt
+
+- **Result: Blocked before execution.** The connected OmniMCP service returned HTTP 429 during its MCP SSE availability probe.
+- The workspace tree and approved-command-list requests both failed at the connection layer. No feature tool reached its implementation, so this is not evidence that those tools themselves are broken.
+- No runtime feature tests completed in this session. No feature status was changed based on this failed connection.
+- **Next verification step:** restore connector availability, then exercise every exposed tool against disposable test data. Test destructive operations only in a dedicated temporary test directory and use harmless commands for command-runner checks.
