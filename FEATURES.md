@@ -48,7 +48,7 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | DESK-05 | Mouse clicks and button actions | Partial |
 | DESK-06 | Keyboard input and shortcuts | Not implemented |
 | DESK-07 | Clipboard read and write | Not implemented |
-| DESK-08 | Visible window listing | Present |
+| DESK-08 | Visible window listing | Test failed |
 | DESK-09 | Window focus, resize and management | Not implemented |
 | DESK-10 | Approved application launching | Present |
 | DESK-11 | Application closing and lifecycle control | Not implemented |
@@ -60,16 +60,17 @@ Recovered from the original planning notes and expanded into a trackable checkli
 |---|---|---|
 | FILE-01 | Workspace file and folder listing | Working |
 | FILE-02 | Bounded directory tree | Working |
-| FILE-03 | UTF-8 text file reading | Present |
+| FILE-03 | UTF-8 text file reading | Working |
 | FILE-04 | UTF-8 text file creation and writing | Working |
 | FILE-05 | Directory creation | Working |
-| FILE-06 | Confirmed file and directory deletion | Present |
+| FILE-06 | Confirmed file and directory deletion | Working |
 | FILE-07 | File and folder copying | Working |
 | FILE-08 | File and folder moving | Working |
 | FILE-09 | File and folder renaming | Working |
-| FILE-10 | File metadata and timestamps | Present |
+| FILE-10 | File metadata and timestamps | Working |
 | FILE-11 | Binary file handling | Working |
 | FILE-12 | ZIP creation and extraction | Test failed |
+| FILE-13 | Literal text search across workspace files | Working |
 
 ## 04 · Command and language execution
 
@@ -178,7 +179,7 @@ Recovered from the original planning notes and expanded into a trackable checkli
 | ID | Feature | Status |
 |---|---|---|
 | DEV-01 | Project language and build-system inspection | Working |
-| DEV-02 | Static project diagnostics | Present |
+| DEV-02 | Static project diagnostics | Working |
 | DEV-03 | Git status | Blocked |
 | DEV-04 | Git diff | Blocked |
 | DEV-05 | Git history and branch listing | Blocked |
@@ -194,12 +195,12 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| SYS-01 | Operating-system and runtime information | Present |
-| SYS-02 | Running-process inventory | Present |
-| SYS-03 | Visible application-window inventory | Present |
+| SYS-01 | Operating-system and runtime information | Working |
+| SYS-02 | Running-process inventory | Test failed |
+| SYS-03 | Visible application-window inventory | Test failed |
 | SYS-04 | On-demand desktop capture | Present |
 | SYS-05 | CPU usage monitoring | Partial |
-| SYS-06 | Memory usage monitoring | Present |
+| SYS-06 | Memory usage monitoring | Partial |
 | SYS-07 | Disk and storage monitoring | Not implemented |
 | SYS-08 | Temperature and sensor monitoring | Not implemented |
 | SYS-09 | Network interface and traffic monitoring | Not implemented |
@@ -263,14 +264,14 @@ Recovered from the original planning notes and expanded into a trackable checkli
 
 | ID | Feature | Status |
 |---|---|---|
-| BROW-01 | Launch a controlled Chromium browser and navigate to HTTP/HTTPS pages | Working |
+| BROW-01 | Launch a controlled Chromium browser and navigate to HTTP/HTTPS pages | Not implemented |
 | BROW-02 | Extract readable page text | Test failed |
 | BROW-03 | Capture browser viewport screenshots | Test failed |
-| BROW-04 | Click page elements by CSS selector | Present |
-| BROW-05 | Fill page form fields by CSS selector | Present |
+| BROW-04 | Click page elements by CSS selector | Not implemented |
+| BROW-05 | Fill page form fields by CSS selector | Not implemented |
 | BROW-06 | Close the controlled browser session | Test failed |
 
-**Total tracked features: 174.** All 174 items are part of OmniMCP 1.0.0.
+**Total tracked features: 175.** All 175 items are part of OmniMCP 1.0.0.
 
 ## Runtime test log
 
@@ -285,12 +286,15 @@ Recovered from the original planning notes and expanded into a trackable checkli
 - Binary write/read round-trip returned the original base64 payload (`SGVsbG8=`, representing `Hello`).
 - Project inspection returned project metadata.
 - The approved-command list was returned. The approved TypeScript typecheck and build commands completed successfully against the separate local `gmas/OmniMCP` folder (version 0.2.0); these results do **not** count as a build test of the GitHub 1.0.0 source.
+- Workspace text reading, metadata, literal text search and project diagnostics returned expected results. The disposable test folder was deleted successfully after the checks.
+- Windows system/runtime information returned successfully.
 - Controlled browser navigation to `https://example.com` succeeded.
 
 **Runtime failures or blockers**
 - ZIP creation returned an internal tool error. ZIP creation/extraction is present in source but is not marked Working.
 - Browser page-text extraction and screenshot calls timed out; browser close also timed out. Browser navigation itself did work.
 - Git status returned `spawn git ENOENT`: Git was unavailable on the runtime PATH. Git features are marked Blocked, not absent.
+- Windows process and visible-window inventory commands failed because the PowerShell process invocation failed in the runtime environment. These are marked Test failed, not Not implemented.
 - Windows system inspection and a general command-runner request timed out at the connector layer; these are not counted as successful tests.
 - The local 0.2.0 folder has no npm `test` or `lint` scripts. The GitHub 1.0.0 package also defines no dedicated test or lint scripts, so there is no project test suite/lint run to report.
 
