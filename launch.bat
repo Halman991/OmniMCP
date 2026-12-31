@@ -22,16 +22,12 @@ echo Starting OmniMCP HTTP server...
 start "OmniMCP Server" StartServer.bat
 
 echo Waiting for OmniMCP health endpoint...
-set /a WAITED=0
-
 :wait_for_server
 curl.exe --fail --silent --output nul http://127.0.0.1:3000/health
 if not errorlevel 1 goto server_ready
 
-if %WAITED% GEQ 60 goto server_timeout
-
-timeout /t 1 /nobreak >nul
-set /a WAITED+=1
+rem Keep waiting indefinitely. Slow computers may need more than a minute.
+timeout /t 2 /nobreak >nul
 goto wait_for_server
 
 :server_ready
@@ -42,11 +38,3 @@ echo.
 echo Tunnel client exited with code %TUNNEL_EXIT_CODE%.
 pause
 exit /b %TUNNEL_EXIT_CODE%
-
-:server_timeout
-echo.
-echo ERROR: OmniMCP did not become healthy within 60 seconds.
-echo Check the OmniMCP Server window for startup errors.
-echo The tunnel was NOT started.
-pause
-exit /b 1
