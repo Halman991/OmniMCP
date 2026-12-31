@@ -155,7 +155,7 @@ The launcher performs this sequence:
 2. Starts `StartServer.bat`, which runs the OmniMCP HTTP server.
 3. Polls `http://127.0.0.1:3000/health` until the server responds successfully.
 4. Starts the tunnel profile `OmniMCP` only after the health check succeeds.
-5. Stops and displays an error if the server does not become healthy within 60 seconds. In that case, the tunnel is not started.
+5. Keeps checking indefinitely until the server becomes healthy. There is no startup timeout, so slower computers can take as long as needed. The tunnel is not started until the health endpoint responds.
 
 The server window remains available so you can inspect startup errors. Do not close it while using the tunnel.
 
